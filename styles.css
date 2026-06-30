@@ -1,0 +1,170 @@
+@import url("https://fonts.googleapis.com/css2?family=Shadows+Into+Light&display=swap");
+@import url("https://fonts.googleapis.com/icon?family=Material+Icons+Outlined");
+
+:root {
+	--deep-twilight: #03045e;
+	--bright-teal-blue: #0077b6;
+	--turquoise-surf: #00b4d8;
+	--frosted-blue: #90e0ef;
+	--light-cyan: #caf0f8;
+	--almond-silk: #ffddd2;
+	--tangerine-dream: #e29578;
+	--stormy-teal: #006d77;
+	--pearl-aqua: #83c5be;
+	--alice-blue: #edf6f9;
+	--print-color: #7c2f13;
+}
+
+* {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+body {
+	min-height: 100vh;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: var(--light-cyan);
+	overflow: hidden;
+	font-family: system-ui, -apple-system, sans-serif;
+}
+
+#stage {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 32px 16px;
+	width: 100%;
+}
+
+#polaroid {
+	position: relative;
+	width: 100%;
+	max-width: 480px;
+	border-radius: 2px;
+	background: var(--alice-blue);
+	border: 18px solid var(--alice-blue);
+	overflow: hidden;
+	cursor: ew-resize;
+	user-select: none;
+	box-shadow: 0 25px 50px -12px rgba(3, 4, 94, 0.15),
+		0 12px 24px -4px rgba(0, 0, 0, 0.04);
+	transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+	display: flex;
+	flex-direction: column;
+}
+
+#polaroid:hover {
+	transform: scale(1.015) translateY(-2px);
+	box-shadow: 0 35px 65px -10px rgba(3, 4, 94, 0.22),
+		0 18px 30px -4px rgba(0, 0, 0, 0.08);
+}
+
+canvas {
+	display: block;
+	width: 100%;
+	background: var(--deep-twilight);
+	border-radius: 2px;
+}
+
+#polaroid-ui {
+	width: 100%;
+	height: 90px;
+	padding: 12px 4px 0;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	background: var(--alice-blue);
+}
+
+.caption-row {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+
+#caption-text {
+	font-family: "Shadows Into Light", cursive;
+	font-size: 1.8rem;
+	color: var(--print-color);
+	line-height: 1;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+#hint-details {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-end;
+	font-family: "Shadows Into Light", cursive;
+	font-size: 0.95rem;
+	color: var(--stormy-teal);
+	opacity: 0.85;
+}
+
+#audio-toggle {
+	background: transparent;
+	border: none;
+	color: var(--print-color);
+	cursor: pointer;
+	opacity: 0.6;
+	transition: opacity 0.2s, transform 0.2s;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+#audio-toggle:hover {
+	opacity: 1;
+	transform: scale(1.1);
+}
+
+.icon-size {
+	font-size: 24px;
+}
+
+#toast {
+	position: fixed;
+	bottom: 24px;
+	right: 24px;
+	z-index: 50;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	background: white;
+	color: #042f2e;
+	padding: 10px 16px;
+	border-radius: 12px;
+	border: 1px solid #f1f5f9;
+	box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1),
+		0 4px 6px -4px rgba(0, 0, 0, 0.1);
+	font-size: 0.75rem;
+	font-weight: 600;
+	opacity: 0;
+	transform: translateY(12px);
+	pointer-events: none;
+	transition: opacity 0.3s, transform 0.3s;
+}
+
+#toast.opacity-100 {
+	opacity: 1;
+}
+
+#toast.translate-y-0 {
+	transform: translateY(0);
+}
+
+#toast.opacity-0 {
+	opacity: 0;
+}
+
+#toast.translate-y-3 {
+	transform: translateY(12px);
+}
+
+#toast.pointer-events-none {
+	pointer-events: none;
+}
